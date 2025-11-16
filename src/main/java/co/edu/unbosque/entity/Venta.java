@@ -1,0 +1,65 @@
+package co.edu.unbosque.entity;
+
+import java.io.Serializable;
+import jakarta.persistence.*;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties; // <- si usas Jackson
+import java.util.Date;
+
+/**
+ * The persistent class for the venta database table.
+ */
+@Entity
+@Table(name="venta")
+public class Venta implements Serializable {
+    private static final long serialVersionUID = 1L;
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name="id", nullable=false)
+    private Long id;
+
+    @Column(name="estado")
+    private byte estado;
+
+    @Temporal(TemporalType.DATE)
+    @Column(name="fecha_venta")
+    private Date fechaVenta;
+
+    // Evita problemas de serialización con LAZY y posibles bucles si Usuario tiene relación de vuelta
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "usuario_id", nullable = false)
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"}) // opcional
+    private Usuario usuario;
+
+    @Column(name="valor_dscto")
+    private int valorDscto;
+
+    @Column(name="valor_iva")
+    private int valorIva;
+
+    @Column(name="valor_venta")
+    private int valorVenta;
+
+    public Venta() {}
+
+    public Long getId() { return this.id; }
+    public void setId(Long id) { this.id = id; }
+
+    public byte getEstado() { return this.estado; }
+    public void setEstado(byte estado) { this.estado = estado; }
+
+    public Date getFechaVenta() { return this.fechaVenta; }
+    public void setFechaVenta(Date fechaVenta) { this.fechaVenta = fechaVenta; }
+
+    public Usuario getUsuario() { return usuario; }
+    public void setUsuario(Usuario usuario) { this.usuario = usuario; }
+
+    public int getValorDscto() { return this.valorDscto; }
+    public void setValorDscto(int valorDscto) { this.valorDscto = valorDscto; }
+
+    public int getValorIva() { return this.valorIva; }
+    public void setValorIva(int valorIva) { this.valorIva = valorIva; }
+
+    public int getValorVenta() { return this.valorVenta; }
+    public void setValorVenta(int valorVenta) { this.valorVenta = valorVenta; }
+}
